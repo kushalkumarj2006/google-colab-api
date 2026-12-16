@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API keys — Colab API</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">C</span>Colab API</div>
+    <nav class="topnav">
+      <a href="/console">Console</a>
+      <a href="/keys" class="active">API keys</a>
+      <a href="/explorer">API explorer</a>
+      <a href="/account">Account</a>
+    </nav>
+    <div class="userbox">
+      <span id="tb-email"></span>
+      <span id="tb-badge" class="badge"></span>
+      <button id="tb-signout" class="btn subtle sm">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="site-banner" class="hidden"></div>
+
+  <section class="card" id="keys-card">
+    <h1 style="font-size:17px">API keys</h1>
+    <p class="sub">Keys authenticate requests with the <code>X-API-Key</code> header.
+    A key is shown exactly once, when it is created.</p>
+
+    <div id="keys-locked" class="notice hidden">
+      API keys require a permanent account. Site-only identities cannot create or manage
+      keys — and everything on a site-only session is deleted after 1 hour.
+    </div>
+
+    <form id="create-form" class="hidden">
+      <div class="row">
+        <div class="field grow" style="margin:0">
+          <label for="key-label">Label</label>
+          <input id="key-label" type="text" placeholder="e.g. laptop, CI pipeline" maxlength="64">
+        </div>
+        <div class="field grow" style="margin:0">
+          <label for="key-expiry">Expires (optional)</label>
+          <input id="key-expiry" type="datetime-local">
+        </div>
+        <div class="field" style="margin:0; align-self:flex-end">
+          <button id="btn-create-key" type="submit" class="btn primary">Create key</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="key-created" class="notice info hidden" style="margin-top:14px">
+      <strong>New key created — copy it now.</strong> It will not be shown again.
+      <div style="margin-top:8px"><code id="key-created-value" style="word-break:break-all"></code></div>
+      <div class="row" style="margin-top:10px; margin-bottom:0">
+        <button id="btn-copy-key" class="btn sm">Copy</button>
+      </div>
+    </div>
+
+    <div id="key-list" class="list" style="margin-top:16px"></div>
+  </section>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/keys.js"></script>
+</body>
+</html>

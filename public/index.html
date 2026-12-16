@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Colab API</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="card">
+    <h1>Sign in to Colab API</h1>
+    <p class="lede">Free-tier Google Colab runtimes (CPU and T4) driven through your own
+    Google account.</p>
+
+    <div id="signed-in" class="notice info hidden">
+      You are already signed in. <a href="/console.html">Open the console</a>
+      or <a href="#" id="lnk-switch">sign in as someone else</a>.
+    </div>
+
+    <div id="signed-out">
+      <button id="btn-google" class="btn block">Continue with Google</button>
+
+      <div id="google-flow" class="hidden">
+        <ol class="steps">
+          <li>Open the link below and sign in with Google.
+            <span id="auth-link-wrap"><br><a id="auth-link" href="#" target="_blank" rel="noopener"></a></span>
+          </li>
+          <li>The page after sign-in shows an authorization code. Copy it and paste it here:</li>
+        </ol>
+        <div class="field">
+          <label for="auth-code">Authorization code</label>
+          <input id="auth-code" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="4/0A…">
+        </div>
+        <button id="btn-exchange" class="btn primary block">Verify and continue</button>
+        <p id="exchange-error" class="error-text hidden"></p>
+      </div>
+
+      <div class="divider">or</div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="btn-login" type="submit" class="btn primary block">Log in</button>
+        <p id="login-error" class="error-text hidden"></p>
+      </form>
+
+      <p class="auth-foot">New here? Signing in with Google starts a 1-hour site-only
+      session. Set a password afterwards to make it permanent and enable API keys.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console — Colab API</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">C</span>Colab API</div>
+    <nav class="topnav">
+      <a href="/console" class="active">Console</a>
+      <a href="/keys">API keys</a>
+      <a href="/explorer">API explorer</a>
+      <a href="/account">Account</a>
+    </nav>
+    <div class="userbox">
+      <span id="tb-email"></span>
+      <span id="tb-badge" class="badge"></span>
+      <button id="tb-signout" class="btn subtle sm">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="site-banner" class="hidden"></div>
+
+  <!-- sessions -->
+  <section class="card">
+    <h2>Sessions</h2>
+    <div class="row">
+      <select id="session-select" class="grow" title="Active session"
+              style="flex:1 1 220px; max-width:340px"></select>
+      <select id="new-hardware" title="Hardware">
+        <option value="cpu">CPU</option>
+        <option value="t4">GPU (T4)</option>
+      </select>
+      <input id="new-name" type="text" placeholder="Name (optional)" style="flex:0 1 160px">
+      <button id="btn-new-session" class="btn primary">New session</button>
+    </div>
+    <div class="row">
+      <button id="btn-restart-kernel" class="btn subtle sm">Restart kernel</button>
+      <button id="btn-keep-alive" class="btn subtle sm">Keep alive</button>
+      <button id="btn-delete-session" class="btn danger sm">Delete session</button>
+      <span id="session-note" class="small muted"></span>
+    </div>
+  </section>
+
+  <!-- notebook -->
+  <section class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Notebook <span id="nb-session" class="muted small"></span></h2>
+      <div class="row" style="margin:0">
+        <button id="btn-add-cell" class="btn sm">Add cell</button>
+        <button id="btn-run-all" class="btn primary sm">Run all</button>
+      </div>
+    </div>
+    <div id="cells"></div>
+    <div class="row" style="margin-top:14px">
+      <input id="install-pkgs" type="text" placeholder="Packages to install (comma-separated)"
+             class="grow" style="flex:1 1 240px">
+      <button id="btn-install" class="btn">Install</button>
+      <button id="btn-drive-mount" class="btn">Mount Google Drive</button>
+    </div>
+    <p id="drive-mount-status" class="small muted"></p>
+  </section>
+
+  <!-- files + activity -->
+  <div class="grid-2">
+    <section class="card">
+      <h2>Files <span class="muted small">/content</span></h2>
+      <div class="row">
+        <input id="file-input" type="file" class="grow" style="flex:1 1 200px">
+        <button id="btn-upload" class="btn">Upload</button>
+        <button id="btn-refresh-files" class="btn subtle sm">Refresh</button>
+      </div>
+      <div id="file-list" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Activity</h2>
+      <div class="row">
+        <button id="btn-history" class="btn sm">History</button>
+        <button id="btn-export-ipynb" class="btn subtle sm">Export .ipynb</button>
+        <button id="btn-usage" class="btn subtle sm">Usage (CCU)</button>
+      </div>
+      <pre id="info-output" class="block-out"></pre>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/console.js"></script>
+</body>
+</html>

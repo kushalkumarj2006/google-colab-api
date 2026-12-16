@@ -1,0 +1,22 @@
+# CODEOWNERS
+# These users/groups will be automatically requested for review on PRs
+
+# Global owners
+* @your-org/core-maintainers
+
+# Frontend
+/public/ @your-org/frontend-team
+
+# Backend / Workers
+/src/ @your-org/backend-team
+
+# Tests
+/tests/ @your-org/qa-team
+
+# Infrastructure / Deploy
+/wrangler.jsonc @your-org/infra-team
+/setup.sh @your-org/infra-team
+/.github/workflows/ @your-org/infra-team
+
+# Documentation
+/*.md @your-org/docs-team

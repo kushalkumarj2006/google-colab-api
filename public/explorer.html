@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API explorer — Colab API</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">C</span>Colab API</div>
+    <nav class="topnav">
+      <a href="/console">Console</a>
+      <a href="/keys">API keys</a>
+      <a href="/explorer" class="active">API explorer</a>
+      <a href="/account">Account</a>
+    </nav>
+    <div class="userbox">
+      <span id="tb-email"></span>
+      <span id="tb-badge" class="badge"></span>
+      <button id="tb-signout" class="btn subtle sm">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="site-banner" class="hidden"></div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>Endpoints</h2>
+      <p class="sub">Select an endpoint to try it with your key.</p>
+      <div id="endpoint-list" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Try it</h2>
+      <div id="tryit" class="hidden">
+        <p class="sub" id="tryit-summary"></p>
+        <div id="tryit-params" class="row"></div>
+        <div class="field">
+          <label for="tryit-body">Request body (JSON)</label>
+          <textarea id="tryit-body" rows="9" spellcheck="false"></textarea>
+        </div>
+        <button id="btn-tryit-send" class="btn primary">Send request</button>
+        <div class="field" style="margin-top:14px">
+          <label>Response</label>
+          <pre id="tryit-response" class="block-out"></pre>
+        </div>
+      </div>
+      <p id="tryit-empty" class="empty">Select an endpoint on the left.</p>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/explorer.js"></script>
+</body>
+</html>

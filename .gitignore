@@ -1,0 +1,44 @@
+# Python / Workers artifacts
+.venv/
+.venv-workers/
+python_modules/
+pylock.toml
+__pycache__/
+*.pyc
+.pytest_cache/
+.wrangler/
+
+# Node / Playwright
+node_modules/
+/tmp/opencode/pw/
+
+# Playwright artifacts
+*.trace.zip
+test-results/
+
+# Large screenshots (keep in site-preview for docs, not in git)
+site-preview/live/*.png
+
+# Secrets / credentials (never commit)
+*.txt
+!.gitignore
+!setup.sh
+!README.md
+!LICENSE
+!spec.md
+!tasks.md
+!HANDOFF.md
+!phase2-reference.md
+!plan.md
+!pyproject.toml
+!wrangler.jsonc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

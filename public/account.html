@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account — Colab API</title>
+<link rel="stylesheet" href="/assets/base.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">C</span>Colab API</div>
+    <nav class="topnav">
+      <a href="/console">Console</a>
+      <a href="/keys">API keys</a>
+      <a href="/explorer">API explorer</a>
+      <a href="/account" class="active">Account</a>
+    </nav>
+    <div class="userbox">
+      <span id="tb-email"></span>
+      <span id="tb-badge" class="badge"></span>
+      <button id="tb-signout" class="btn subtle sm">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div id="site-banner" class="hidden"></div>
+
+  <!-- site-only: password setup -->
+  <div id="setup-card" class="card hidden" style="max-width:560px">
+    <h1>Create your account</h1>
+    <p class="sub">You are signed in as <span id="setup-email"></span>.</p>
+
+    <div class="notice">
+      <strong>Read this before choosing.</strong>
+      <ul>
+        <li>If you <strong>set a password</strong>, your credentials are saved in our
+        database and your account is <strong>permanent</strong>: you get API keys and you
+        can log in again later with email and password.</li>
+        <li>If you <strong>skip</strong>, we do <strong>not</strong> save your credentials in
+        the database — a bit safer, but risky: <strong>no session can last longer than
+        1 hour</strong>, even while it is active. Everything, including running sessions,
+        is deleted when the hour is up.</li>
+      </ul>
+    </div>
+
+    <form id="setup-form">
+      <div class="field">
+        <label for="pw-new">Password</label>
+        <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="field">
+        <label for="pw-confirm">Confirm password</label>
+        <input id="pw-confirm" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <div class="row">
+        <button id="btn-set-password" type="submit" class="btn primary">Create account</button>
+        <a class="btn subtle" href="/console">Skip — use site only (1 hour)</a>
+      </div>
+      <p id="setup-error" class="error-text hidden"></p>
+    </form>
+
+    <p class="small muted" style="margin-top:14px">
+      Your password is never sent or stored as plaintext: the browser derives a key from it
+      (PBKDF2, 600,000 iterations) and only an irreversible, server-peppered hash of that key
+      reaches us.</p>
+  </div>
+
+  <!-- permanent account: info + danger zone -->
+  <div id="account-card" class="hidden">
+    <div class="card" style="max-width:560px">
+      <h1>Account</h1>
+      <div class="list" style="margin-top:14px">
+        <div class="rowitem">
+          <div class="main">
+            <div class="title">Email</div>
+            <div class="meta" id="acct-email"></div>
+          </div>
+        </div>
+        <div class="rowitem">
+          <div class="main">
+            <div class="title">Type</div>
+            <div class="meta">Permanent account — Google OAuth credentials are stored
+            server-side (never shown); API keys available on the <a href="/keys">API keys</a> page.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:560px">
+      <h2>Delete account</h2>
+      <p class="sub">Releases all running sessions and permanently deletes your account,
+      credentials, and API keys. This cannot be undone.</p>
+      <form id="delete-form">
+        <div class="field">
+          <label for="del-password">Confirm with your password</label>
+          <input id="del-password" type="password" autocomplete="current-password" required>
+        </div>
+        <button id="btn-delete-account" type="submit" class="btn danger">Delete my account</button>
+        <p id="delete-error" class="error-text hidden"></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="/assets/common.js"></script>
+<script src="/assets/account.js"></script>
+</body>
+</html>

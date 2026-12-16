@@ -1,0 +1,25 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "google-colab-api",
+    "main": "src/main.py",
+    "compatibility_date": "2026-12-16",
+    "compatibility_flags": ["python_workers"],
+    "kv_namespaces": [
+        {
+            "binding": "COLAB_KV",
+            "id": "986925edd09b48b3b2022b758a5d0626"
+        }
+    ],
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "colab-api-accounts",
+            "database_id": "17bfccff-e01b-496a-b148-61f6f6a0abe8"
+        }
+    ],
+    "assets": {
+        "directory": "./public",
+        "not_found_handling": "none",
+        "html_handling": "auto-trailing-slash"
+    }
+}
